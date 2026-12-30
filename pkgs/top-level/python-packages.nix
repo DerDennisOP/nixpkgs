@@ -16648,6 +16648,8 @@ self: super: with self; {
 
   pysftp = callPackage ../development/python-modules/pysftp { };
 
+  pysgf = callPackage ../development/python-modules/pysgf { };
+
   pyshacl = callPackage ../development/python-modules/pyshacl { };
 
   pyshark = callPackage ../development/python-modules/pyshark { };

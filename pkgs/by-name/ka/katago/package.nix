@@ -30,7 +30,7 @@ assert lib.assertOneOf "backend" backend [
 ];
 
 let
-  githash = "ba938676d7f42d70950b3a535af2466fb642008c";
+  githash = "fd0723fdbc0e9d82cf269c9630af8c27c57c07c4";
   fakegit = writeShellScriptBin "git" "echo ${githash}";
   stdenv' =
     if
@@ -45,7 +45,7 @@ let
 in
 stdenv'.mkDerivation rec {
   pname = "katago";
-  version = "1.16.5";
+  version = "1.18.2";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -54,7 +54,7 @@ stdenv'.mkDerivation rec {
     owner = "lightvector";
     repo = "katago";
     tag = "v${version}";
-    hash = "sha256-+s4JO6+UMyeSHUqyRFEhJD2kmsdhcydanFWjTqxC1Tc=";
+    hash = "sha256-Zotrh4bnMvQkTRfGznxj8VYTZ9qjBVDwrJ/1XF6olIE=";
   };
 
   nativeBuildInputs = [
@@ -62,17 +62,6 @@ stdenv'.mkDerivation rec {
     makeWrapper
   ]
   ++ lib.optionals (backend == "cuda") [ cudaPackages.cuda_nvcc ];
-
-  # Included from release 1.16.2:
-  # https://github.com/lightvector/KataGo/commit/9030f72d152da42c1dd03590aa5116993ea842f6
-  # Doesn't apply cleanly as a patch so doing a quick replacement to the same effect.
-  prePatch = lib.optionalString (backend == "tensorrt") ''
-    nixLog "patching $PWD/cpp/CMakeLists.txt to work around outdated TensorRT version detection"
-    substituteInPlace "$PWD/cpp/CMakeLists.txt" \
-      --replace-fail \
-        'if(TENSORRT_VERSION VERSION_LESS 8.5)' \
-        'if(NOT TENSORRT_VERSION STREQUAL ".." AND TENSORRT_VERSION VERSION_LESS 8.5)'
-  '';
 
   buildInputs = [
     libzip
@@ -84,6 +73,7 @@ stdenv'.mkDerivation rec {
     [
       cccl
       cuda_cudart
+      cuda_nvrtc
       cudnn
       libcublas
     ]
